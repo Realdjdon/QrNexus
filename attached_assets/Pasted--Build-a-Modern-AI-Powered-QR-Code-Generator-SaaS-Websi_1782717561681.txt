@@ -1,0 +1,238 @@
+# Build a Modern AI-Powered QR Code Generator SaaS Website
+
+Create a premium-quality SaaS website for a free QR Code Generator. The website should be designed to compete with the top QR code generator websites on Google while having a modern AI-inspired futuristic UI similar to ChatGPT, Perplexity, Linear, Vercel, or Framer.
+
+## Main Purpose
+
+Users should be able to instantly generate QR codes for free without creating an account.
+
+## Core Features
+
+### QR Code Generator
+
+Support multiple QR code categories:
+
+* Website URL
+* Text
+* Email
+* Phone Number
+* SMS
+* WhatsApp
+* WiFi
+* Contact (vCard)
+* Location (Google Maps)
+* Event
+* Calendar
+* Bitcoin/Crypto Wallet
+* PDF Link
+* App Store Link
+* Social Media Profile
+* Instagram
+* Facebook
+* TikTok
+* YouTube
+* LinkedIn
+* X (Twitter)
+* Spotify
+* Discord
+* Telegram
+
+## QR Code Customization
+
+Allow users to customize:
+
+* QR color
+* Background color
+* Gradient colors
+* Rounded corners
+* Different dot styles
+* Different eye styles
+* Upload logo inside QR
+* Logo size adjustment
+* Transparent background
+* Error correction level
+* QR size
+* Margin size
+* Live preview while editing
+
+## Download Options
+
+Users should be able to download QR codes as:
+
+* PNG
+* JPG
+* SVG
+* PDF
+
+Downloads should be completely free with no watermark.
+
+## Dynamic QR (Optional Premium Ready)
+
+Structure the code so dynamic QR codes can be added later.
+
+## Website Pages
+
+Create:
+
+* Home
+* QR Generator
+* Features
+* Pricing (Free + Future Pro Plan)
+* Blog
+* About
+* Contact
+* Privacy Policy
+* Terms of Service
+* Sitemap
+* 404 Page
+
+## Homepage
+
+Hero Section
+
+Large headline such as:
+
+"Create Beautiful QR Codes Instantly — 100% Free"
+
+Subheading explaining that users can generate unlimited QR codes with no signup.
+
+CTA Button:
+
+Generate QR Code
+
+Second CTA:
+
+Learn More
+
+Include a live interactive QR generator in the hero section.
+
+## Additional Sections
+
+* Features
+* How It Works
+* QR Categories
+* Benefits
+* FAQ
+* Testimonials
+* Statistics
+* Blog Preview
+* Newsletter
+
+## Blog (SEO Focus)
+
+Create a blog system optimized for SEO with articles such as:
+
+* What is a QR Code?
+* Best Free QR Code Generator
+* How to Create QR Codes
+* QR Code Marketing Guide
+* QR Code for Business
+* QR Codes for Restaurants
+* QR Codes for Payments
+* QR Codes for Social Media
+* Static vs Dynamic QR Codes
+* QR Code Design Tips
+
+## SEO Requirements
+
+The website must be built to rank highly on Google.
+
+Implement:
+
+* Server-side rendering (SSR) or Static Site Generation (SSG)
+* Semantic HTML
+* Structured Data (Schema.org)
+* Open Graph tags
+* Twitter Cards
+* Canonical URLs
+* XML Sitemap
+* robots.txt
+* Breadcrumb schema
+* FAQ schema
+* Organization schema
+* Article schema
+* Optimized meta titles
+* Optimized meta descriptions
+* Automatic image optimization
+* Lazy loading
+* Clean URL structure
+* Internal linking
+* Fast Core Web Vitals
+* Mobile-first design
+* Accessibility (WCAG)
+* Optimized heading hierarchy (H1-H6)
+
+Target SEO keywords naturally throughout the site, including:
+
+* QR Code Generator
+* Free QR Code Generator
+* QR Code Maker
+* QR Code Creator
+* Create QR Code
+* QR Generator
+* QR Code Online
+* Free QR Code Maker
+* Website QR Code
+* WiFi QR Code
+* WhatsApp QR Code
+* Dynamic QR Code
+* Custom QR Code
+* AI QR Code Generator
+
+## UI/UX Design
+
+Use a futuristic AI SaaS design with:
+
+* Soft blue, purple, cyan, and white color palette
+* Smooth gradients
+* Glassmorphism
+* Soft shadows
+* Rounded corners
+* Modern typography (Inter, Satoshi, Geist, or similar)
+* Micro animations
+* Smooth hover effects
+* Framer Motion animations
+* Floating glowing elements
+* Clean minimal layout
+* Dark mode and light mode
+* Fully responsive design
+* Premium SaaS aesthetic similar to Vercel, OpenAI, Notion, Stripe, and Linear
+
+## Performance
+
+* 95+ Google Lighthouse score
+* Fast loading (<2 seconds)
+* Optimized assets
+* Code splitting
+* Lazy loading
+* Image optimization
+* SEO optimized
+
+## Tech Stack
+
+* Next.js (latest App Router)
+* TypeScript
+* Tailwind CSS
+* React
+* Framer Motion
+* shadcn/ui
+* Lucide Icons
+* QR Code generation library
+* Responsive architecture
+
+## Future Scalability
+
+Structure the project so future features can be added easily:
+
+* User accounts
+* Saved QR codes
+* Dynamic QR analytics
+* API access
+* Team workspaces
+* Premium subscriptions
+* Admin dashboard
+* QR scan analytics
+* White-label QR codes
+* Bulk QR generation
+
+The final result should look like a premium startup product that could realistically compete with the best QR code generator websites while being visually stunning, SEO-optimized, fast, scalable, and production-ready.

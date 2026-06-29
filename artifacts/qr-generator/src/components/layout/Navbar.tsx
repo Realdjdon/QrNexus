@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Link, useLocation } from 'wouter';
 import { QrCode, Menu, X, Sun, Moon } from 'lucide-react';
 import { useTheme } from 'next-themes';
@@ -11,22 +11,44 @@ export function Navbar() {
   const { theme, setTheme } = useTheme();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile menu on route change
   useEffect(() => {
     setIsMobileMenuOpen(false);
   }, [location]);
 
+  const toggleTheme = useCallback(
+    (e: React.MouseEvent<HTMLButtonElement>) => {
+      const newTheme = theme === 'dark' ? 'light' : 'dark';
+
+      // Set CSS variables for ripple origin
+      const x = `${e.clientX}px`;
+      const y = `${e.clientY}px`;
+      document.documentElement.style.setProperty('--theme-toggle-x', x);
+      document.documentElement.style.setProperty('--theme-toggle-y', y);
+
+      // Use View Transitions API if available for circular ripple
+      if (!document.startViewTransition) {
+        setTheme(newTheme);
+        return;
+      }
+
+      document.startViewTransition(() => {
+        setTheme(newTheme);
+      });
+    },
+    [theme, setTheme]
+  );
+
   return (
-    <header 
+    <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-background/80 backdrop-blur-xl border-b border-border/50 shadow-sm' : 'bg-transparent'
+        isScrolled
+          ? 'bg-background/80 backdrop-blur-xl border-b border-border/50 shadow-sm'
+          : 'bg-transparent'
       }`}
     >
       <div className="container mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
@@ -41,15 +63,14 @@ export function Navbar() {
         <nav className="hidden md:flex items-center gap-8">
           <Link href="/generator" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Generator</Link>
           <Link href="/features" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Features</Link>
-          <Link href="/pricing" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Pricing</Link>
           <Link href="/blog" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Blog</Link>
         </nav>
 
         <div className="hidden md:flex items-center gap-4">
-          <Button 
-            variant="ghost" 
-            size="icon" 
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={toggleTheme}
             className="rounded-full"
             aria-label="Toggle theme"
           >
@@ -62,11 +83,12 @@ export function Navbar() {
 
         {/* Mobile Toggle */}
         <div className="md:hidden flex items-center gap-4">
-          <Button 
-            variant="ghost" 
-            size="icon" 
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={toggleTheme}
             className="rounded-full"
+            aria-label="Toggle theme"
           >
             {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </Button>
@@ -81,7 +103,6 @@ export function Navbar() {
         <div className="md:hidden absolute top-16 left-0 right-0 glass border-b p-4 flex flex-col gap-4 animate-in slide-in-from-top-2">
           <Link href="/generator" className="text-sm font-medium p-2 rounded-md hover:bg-muted">Generator</Link>
           <Link href="/features" className="text-sm font-medium p-2 rounded-md hover:bg-muted">Features</Link>
-          <Link href="/pricing" className="text-sm font-medium p-2 rounded-md hover:bg-muted">Pricing</Link>
           <Link href="/blog" className="text-sm font-medium p-2 rounded-md hover:bg-muted">Blog</Link>
           <div className="h-px bg-border my-2" />
           <Link href="/generator">

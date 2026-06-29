@@ -1,5 +1,5 @@
 import { Link } from 'wouter';
-import { QrCode, Twitter, Github, Linkedin } from 'lucide-react';
+import { QrCode } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -16,20 +16,6 @@ export function Footer() {
             <p className="text-muted-foreground text-sm mb-6 max-w-xs">
               Premium, privacy-first QR code generator for professionals. 100% free, beautifully designed.
             </p>
-            <div className="flex items-center gap-4">
-              <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                <Twitter className="w-5 h-5" />
-                <span className="sr-only">Twitter</span>
-              </a>
-              <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                <Github className="w-5 h-5" />
-                <span className="sr-only">GitHub</span>
-              </a>
-              <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                <Linkedin className="w-5 h-5" />
-                <span className="sr-only">LinkedIn</span>
-              </a>
-            </div>
           </div>
           
           <div>
@@ -37,7 +23,6 @@ export function Footer() {
             <ul className="space-y-3">
               <li><Link href="/generator" className="text-sm text-muted-foreground hover:text-primary transition-colors">QR Generator</Link></li>
               <li><Link href="/features" className="text-sm text-muted-foreground hover:text-primary transition-colors">Features</Link></li>
-              <li><Link href="/pricing" className="text-sm text-muted-foreground hover:text-primary transition-colors">Pricing</Link></li>
             </ul>
           </div>
           

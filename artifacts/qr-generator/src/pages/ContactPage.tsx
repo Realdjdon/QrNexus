@@ -32,7 +32,7 @@ export function ContactPage() {
               </div>
               <h3 className="font-semibold mb-2">Email</h3>
               <p className="text-muted-foreground text-sm mb-4">For general inquiries and support.</p>
-              <a href="mailto:hello@nexusqr.com" className="text-primary font-medium">hello@nexusqr.com</a>
+              <a href="mailto:sedlyf9854@gmail.com" className="text-primary font-medium">sedlyf9854@gmail.com</a>
             </Card>
 
             <Card className="p-6 glass border-border flex flex-col items-center text-center">
@@ -41,7 +41,7 @@ export function ContactPage() {
               </div>
               <h3 className="font-semibold mb-2">Support</h3>
               <p className="text-muted-foreground text-sm mb-4">We usually respond within 24 hours.</p>
-              <a href="mailto:support@nexusqr.com" className="text-primary font-medium">support@nexusqr.com</a>
+              <a href="mailto:sedlyf9854@gmail.com" className="text-primary font-medium">sedlyf9854@gmail.com</a>
             </Card>
 
             <Card className="p-6 glass border-border flex flex-col items-center text-center">

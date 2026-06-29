@@ -146,49 +146,24 @@
   --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.3), 0 8px 10px -6px rgb(0 0 0 / 0.3);
 }
 
-/* ─── Theme transition: smooth color fade for all elements ─── */
-*,
-*::before,
-*::after {
-  transition:
-    background-color 0.35s ease,
-    border-color 0.35s ease,
-    color 0.35s ease,
-    fill 0.35s ease,
-    stroke 0.35s ease,
-    box-shadow 0.35s ease;
-}
-
-/* But don't animate layout/transform properties — keep interactions snappy */
-*:where(button, a, [role='button']) {
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease,
-    opacity 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.2s ease;
-}
-
 /* ─── View Transitions API: circular ripple from toggle button ─── */
+
+/* Kill the browser's default cross-fade */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
 
-/* New theme snapshot slides in as a growing circle */
-::view-transition-new(root) {
-  animation: theme-reveal 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
-}
-
-/* Old theme snapshot fades out behind */
+/* Old page sits behind — no animation, just static */
 ::view-transition-old(root) {
-  z-index: 1;
+  z-index: 0;
 }
 
+/* New page grows in as a circle from the button position */
 ::view-transition-new(root) {
-  z-index: 9999;
+  z-index: 1;
+  animation: theme-reveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes theme-reveal {
@@ -198,6 +173,14 @@
   to {
     clip-path: circle(150% at var(--theme-toggle-x, 50%) var(--theme-toggle-y, 0%));
   }
+}
+
+/* Suppress element-level transitions while the view transition is running
+   so colours don't double-animate and cause the glitch */
+html:has(::view-transition-active(root)) *,
+html:has(::view-transition-active(root)) *::before,
+html:has(::view-transition-active(root)) *::after {
+  transition: none !important;
 }
 
 @layer base {
